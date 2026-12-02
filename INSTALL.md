@@ -1,42 +1,28 @@
-# Illustrator 助手：开发预览版安装说明
+# Illustrator 助手 · 开发预览版安装说明
 
-适用 Windows、Adobe Illustrator 2026（30.x）。发布标签 v0.1.0-dev.20261012.1；包内版本 0.1.0。IllustratorAssistant-0.1.0-dev.zxp 是已签名的 CEP ZXP 扩展包，需要支持 CEP 的 ZXP 安装工具。
+适用 Windows 和 Adobe Illustrator 2026（30.x）。本次发布标签为 `v0.1.0-dev.20261202.1`，CEP 扩展内部版本为 `0.1.0`。
 
 ## 安装与更新
 
-1. 保存文档并完全退出 Illustrator，更新前备份现有插件目录。
-2. 下载本次 Release 的 IllustratorAssistant-0.1.0-dev.zxp 与 SHA256SUMS.txt。GitHub 自动生成的 Source code 压缩包仅包含发布仓说明，不是插件。
-3. 使用支持 CEP 的 ZXP 安装工具安装，保留完整签名文件。第三方安装器按其说明操作。
-4. 用户安装目录为 %APPDATA%\Adobe\CEP\extensions\com.local.illustrator.designassistant；目录直接包含 CSXS\manifest.xml、index.html 和 META-INF\signatures.xml，避免额外嵌套文件夹。
-5. 重启 Illustrator，从“窗口 → 扩展功能 → Illustrator 设计助手”打开面板。放大预览从面板中的放大按钮打开。
-6. 在“连接”填写服务地址、密钥和模型，点击“保存配置”。仅填写域名时默认使用 /v1；自定义基础路径应完整填写。连接测试仅验证模型列表。
+1. 保存文档并退出 Illustrator。升级前可备份现有插件目录。
+2. 在版本页的 Assets 中下载 `IllustratorAssistant-0.1.0-dev.zxp` 和 `SHA256SUMS.txt`。安装工具使用 ZXP 文件。 [本版下载页](https://github.com/Zeevway/illustrator-gpt-assistant-releases/releases/tag/v0.1.0-dev.20261202.1)
+3. 在下载目录打开 PowerShell，运行 `Get-FileHash .\IllustratorAssistant-0.1.0-dev.zxp -Algorithm SHA256`，与本文末尾的 SHA-256 对照。
+4. 使用支持 Adobe CEP 的 ZXP 安装工具安装签名包。用户级安装的常见位置为 `%APPDATA%\Adobe\CEP\extensions\com.local.illustrator.designassistant`。安装成功后，`CSXS\manifest.xml`、`index.html` 和 `META-INF\signatures.xml` 应直接位于扩展目录下。
+5. 重启 Illustrator，打开「窗口 → 扩展功能 → Illustrator 设计助手」。点击「版式抽卡」，选择海报类型和画幅，再点「再抽一张」。
 
-## 本轮变化与验收
+## 抽卡与模型连接
 
-修复生成 SVG 在根元素或分组上设置字体时，被误报“属性不在允许列表 font-family”的兼容问题。支持这些位置继承既有的 8 项文字属性，并继续校验属性值；危险内容的拦截规则保持不变。
+- 在「构图来源」选择「始终本地生成」可持续抽卡，无需配置 API。
+- 要让模型生成构图，在「连接」填写服务地址、API 密钥和可用的文字模型，然后点「保存配置」。仅填域名时，插件默认使用 `/v1`。如服务商使用自定义基础路径，请完整填写。连接测试会查询模型列表。
+- 返回「版式抽卡」，选择「自动（优先模型）」，点「AI 抽一张」。每次最多发起一次构图请求，发送文案、画幅和近期构图的位置数据。抽卡使用的照片在本机处理。额度、频率和费用由服务商决定。调用失败会保留当前海报，可以切换到本地继续抽。
+- 「生成到 Illustrator」默认输出「文字」和「底图」两层。「导出图层」也可切换为三层，将配图与背景分开。SVG 和 PDF 支持继续编辑，PNG 适合直接交付。
 
-本轮 488 项代码测试及静态检查通过，18 个插件源文件与签名清单一致。本机安装的 18 个插件资源已与本轮签名清单核对一致。本轮 3 项隔离浏览器检查使用同类 SVG 和模拟响应。沿用 v0.1.0-dev.20261010.9 的 7 项宿主和 3 阶段剪裁像素历史检查，宿主文件未变，本轮未重跑。尚未取得本次报错的原始 SVG，验证使用同类示例。真实服务商结果、字体实际呈现及原图相似度仍待用户复测。
+## 保存密钥
 
-直接选中一张图片，在“改稿”输入转矢量或线稿要求。使用支持图片理解及文本输出的“矢量与改稿模型”。执行过程显示 AI 重绘已等待时间，可随时取消。若失败，先核对提示是插件等待到期还是服务端返回超时，再决定是否手动重试。等待期间不会自动重复提交生成请求。
-
-本轮保留上一版的等待设置：AI 矢量重绘默认最多 10 分钟，普通请求最多 2 分钟；取消后不会接收迟到结果，不会自动重试。延长等待不保证服务商一定返回结果。
-
-普通图片转矢量和矢量线稿继续直接调用 AI，图片描摹保持禁用。重绘要求尽可能保留原图轮廓、比例、透视、构图和关键结构，但不保证与原图完全一致。先检查生成预览，再确认导入；若原图或选择已改变，重新读取并生成。
-
-## 密钥与既有功能
-
-Windows 面板点击“保存配置”后，密钥以当前 Windows 用户 DPAPI 加密，单独保存在插件安装目录之外；更新插件不会覆盖记录。重开面板时只恢复匹配服务地址的密钥。可用“清除密钥”删除记录，清空密钥后保存也会删除旧记录。浏览器演示不保存密钥。
-
-本轮保留与当前密钥模块哈希一致的历史合成密钥 DPAPI 验证证据，该证据不代表本轮 Illustrator 重启恢复验收。中文输入、原生预览与其他既有功能没有被历史证据重新标记为本轮验收通过。
+点击「保存配置」后，密钥由当前 Windows 账户通过 DPAPI 加密，保存在插件安装目录之外。重新打开面板时，插件会恢复与服务地址匹配的凭据。要删除记录，点击「清除密钥」。
 
 ## 文件核对
 
-文件大小：100010 字节。
+安装包大小为 136,125 字节。SHA-256 为 `7f9c67306aabbf634830735b035a5a4e4ed832132267006ad3f2f72136e1588f`。
 
-SHA-256：6351e41d4c8a23f1c834de0d3fc68b24ec21a98fa7929623bfc06362fc4acabc
-
-签名有效时无需修改 PlayerDebugMode 或 Windows 证书信任设置。签名失败应停止安装并重新下载核对。开发自签证书不代表商业发布者认证；本包无时间戳，证书约于 2027-10-12 到期，准确期限以证书为准。
-
-安装包不包含作者 API 密钥、用户凭据记录、用户配置或设计稿。模型能力、接口和费用由用户选择的服务商决定。客户端代码可从 ZXP 提取，独立发布仓不构成源码保密措施。
-
-安装参考：[Adobe CEP 打包与安装指南](https://github.com/Adobe-CEP/Getting-Started-guides/blob/master/Package%20Distribute%20Install/readme.md)。
+本包使用开发自签名证书，签名未加时间戳，证书预计于 2027 年 12 月 2 日到期。签名校验失败时，请重新下载，并核对文件散列。[Adobe CEP 打包与安装指南](https://github.com/Adobe-CEP/Getting-Started-guides/blob/master/Package%20Distribute%20Install/readme.md)
