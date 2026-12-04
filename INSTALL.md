@@ -1,28 +1,33 @@
-# Illustrator 助手 · 开发预览版安装说明
+# Illustrator 设计助手 · 开发预览版安装说明
 
-适用 Windows 和 Adobe Illustrator 2026（30.x）。本次发布标签为 `v0.1.0-dev.20261202.1`，CEP 扩展内部版本为 `0.1.0`。
+适用于 Windows 和 Adobe Illustrator 2026（30.x）。发布标签为 `v0.1.0-dev.20261204.1`，CEP 扩展内部版本为 `0.1.0`。
 
 ## 安装与更新
 
-1. 保存文档并退出 Illustrator。升级前可备份现有插件目录。
-2. 在版本页的 Assets 中下载 `IllustratorAssistant-0.1.0-dev.zxp` 和 `SHA256SUMS.txt`。安装工具使用 ZXP 文件。 [本版下载页](https://github.com/Zeevway/illustrator-gpt-assistant-releases/releases/tag/v0.1.0-dev.20261202.1)
-3. 在下载目录打开 PowerShell，运行 `Get-FileHash .\IllustratorAssistant-0.1.0-dev.zxp -Algorithm SHA256`，与本文末尾的 SHA-256 对照。
-4. 使用支持 Adobe CEP 的 ZXP 安装工具安装签名包。用户级安装的常见位置为 `%APPDATA%\Adobe\CEP\extensions\com.local.illustrator.designassistant`。安装成功后，`CSXS\manifest.xml`、`index.html` 和 `META-INF\signatures.xml` 应直接位于扩展目录下。
-5. 重启 Illustrator，打开「窗口 → 扩展功能 → Illustrator 设计助手」。点击「版式抽卡」，选择海报类型和画幅，再点「再抽一张」。
+1. 保存工作并退出 Illustrator。
+2. 在本版发布页的 Assets 中下载 `IllustratorAssistant-0.1.0-dev.zxp` 和 `SHA256SUMS.txt`。在下载目录打开 PowerShell，运行下面的命令，并将结果与校验文件中的值对照。
 
-## 抽卡与模型连接
+   ```powershell
+   Get-FileHash .\IllustratorAssistant-0.1.0-dev.zxp -Algorithm SHA256
+   ```
 
-- 在「构图来源」选择「始终本地生成」可持续抽卡，无需配置 API。
-- 要让模型生成构图，在「连接」填写服务地址、API 密钥和可用的文字模型，然后点「保存配置」。仅填域名时，插件默认使用 `/v1`。如服务商使用自定义基础路径，请完整填写。连接测试会查询模型列表。
-- 返回「版式抽卡」，选择「自动（优先模型）」，点「AI 抽一张」。每次最多发起一次构图请求，发送文案、画幅和近期构图的位置数据。抽卡使用的照片在本机处理。额度、频率和费用由服务商决定。调用失败会保留当前海报，可以切换到本地继续抽。
-- 「生成到 Illustrator」默认输出「文字」和「底图」两层。「导出图层」也可切换为三层，将配图与背景分开。SVG 和 PDF 支持继续编辑，PNG 适合直接交付。
+3. 使用支持 Adobe CEP 的 ZXP 安装工具安装签名包。升级现有版本时，选择替换旧版。
+4. 重启 Illustrator，在「窗口 → 扩展功能 → Illustrator 设计助手」打开面板。顶部应显示「Illustrator 面板」。点「草图转图标」，看到「绘制」「选择」和「按草图生成矢量图标」即可确认已打开新版。检查面板时可以保持所有文档关闭。
 
-## 保存密钥
+## 将草图放入画板
 
-点击「保存配置」后，密钥由当前 Windows 账户通过 DPAPI 加密，保存在插件安装目录之外。重新打开面板时，插件会恢复与服务地址匹配的凭据。要删除记录，点击「清除密钥」。
+1. 打开目标 Illustrator 文档，在「草图转图标」的白色画布上画几笔。抬笔后点选一个候选图标，它会在草图原处等比替换。也可以切换到 Google Material Symbols，按英文图标名或常用中文关键词搜索。
+2. 要保留多个独立的手绘对象，画完一个后点「新图形」。切换到「选择」，可以拖动已有对象、拖动角上的控制点等比缩放，或删除选中的对象。点「撤销」可返回上一步。
+3. 构图完成后点「插入 Illustrator」，整幅图将作为可编辑矢量组置入当前画板。
 
-## 文件核对
+## 联网识别与 AI 生成
 
-安装包大小为 136,125 字节。SHA-256 为 `7f9c67306aabbf634830735b035a5a4e4ed832132267006ad3f2f72136e1588f`。
+「联网识别」默认开启。当前图形的笔画坐标、相对时间和草图区域尺寸会发给 Google 进行识别。关闭后仍可使用本地笔画匹配和关键词搜索；Google 图标缩略图和选中的 SVG 按需联网下载。
 
-本包使用开发自签名证书，签名未加时间戳，证书预计于 2027 年 12 月 2 日到期。签名校验失败时，请重新下载，并核对文件散列。[Adobe CEP 打包与安装指南](https://github.com/Adobe-CEP/Getting-Started-guides/blob/master/Package%20Distribute%20Install/readme.md)
+使用图库时无需模型密钥。要按自己的草图生成图标，在「连接」中填写模型服务地址、API 密钥和支持图片输入、SVG 输出的「矢量与改稿模型」，然后点「保存配置」。返回草图页并点「按草图生成矢量图标」，目标笔迹会以 PNG 发送至配置的服务。生成后先看预览，点「应用到画布」才会替换目标图形。服务费用按所用提供商的规则计算。
+
+## 文件校验
+
+安装包为 **568,251 字节**，SHA-256 为 `60e5c6d72395bc9d5d677eb15bd04806d09df14c70e38680714b1211941757f5`。
+
+本包使用未加时间戳的开发自签名证书，证书预计于 2027 年 12 月 4 日到期。[Adobe CEP 打包与安装指南](https://github.com/Adobe-CEP/Getting-Started-guides/blob/master/Package%20Distribute%20Install/readme.md)
