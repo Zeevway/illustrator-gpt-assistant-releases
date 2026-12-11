@@ -1,13 +1,17 @@
 # Illustrator 助手 · 安装包与更新
 
-适用于 Windows 上的 Adobe Illustrator 2026（30.x）。安装后，从「窗口 → 扩展功能 → Illustrator 设计助手」打开面板。
+适用于 Windows 10/11 x64 和 Adobe Illustrator 2026（30.x）。
 
-## 当前开发预览版 v0.1.0-dev.20261204.1
+## 当前开发预览版 v0.1.0-dev.20261211.1
 
-[下载签名 ZXP](https://github.com/Zeevway/illustrator-gpt-assistant-releases/releases/download/v0.1.0-dev.20261204.1/IllustratorAssistant-0.1.0-dev.zxp) · [安装说明](INSTALL.md) · [版本说明](https://github.com/Zeevway/illustrator-gpt-assistant-releases/releases/tag/v0.1.0-dev.20261204.1) · [SHA-256 校验值](https://github.com/Zeevway/illustrator-gpt-assistant-releases/releases/download/v0.1.0-dev.20261204.1/SHA256SUMS.txt)
+**[下载一键安装包（EXE，约 12 MB）](https://github.com/Zeevway/illustrator-gpt-assistant-releases/releases/download/v0.1.0-dev.20261211.1/IllustratorAssistantSetup.exe)**　[安装和修复说明](INSTALL.md) · [版本说明](https://github.com/Zeevway/illustrator-gpt-assistant-releases/releases/tag/v0.1.0-dev.20261211.1) · [SHA-256 校验值](https://github.com/Zeevway/illustrator-gpt-assistant-releases/releases/download/v0.1.0-dev.20261211.1/SHA256SUMS.txt)
 
-在「草图转图标」画几笔，从 AutoDraw 或 Google Material Symbols 中点选候选，即可原位替换草图。也可以点「按草图生成矢量图标」，让自己配置的视觉模型根据选中笔迹生成 SVG，确认预览后再应用。
+保存文档并退出 Illustrator，双击安装包。安装完成后，从「窗口 → 扩展功能 → Illustrator 设计助手」打开面板。换电脑只需复制这个 EXE。
 
-画完一个对象后点「新图形」可继续画下一个。在「选择」模式下，可以单独移动、等比缩放或删除任一对象，也可以撤销。点「插入 Illustrator」，整幅构图会作为可编辑的矢量组放入当前画板。
+首次安装联网下载约 2.81 GB（CPU）或 4.10 GB（CUDA），建议预留 12 GB 磁盘空间。Windows 安装程序未做 Authenticode 签名，内置 CEP 扩展为开发自签名。运行前请核对文件校验值。
 
-本版也更新了海报抽卡的画幅、营销版式和配色。[上一版版式抽卡说明](https://github.com/Zeevway/illustrator-gpt-assistant-releases/releases/tag/v0.1.0-dev.20261202.1) · [查看所有版本](https://github.com/Zeevway/illustrator-gpt-assistant-releases/releases)
+- **图片转矢量**。从「改稿」选择图片，检查原图与矢量叠加效果，保存 SVG 或导入画板。本地模式自动启动 Unlimited-SVG，无需 API 密钥。
+- **包装刀版改尺寸**。在「常规改稿」输入新旧尺寸，预览刀线、折线和标注，再复核实测尺寸。
+- **草图转图标和版式抽卡**。可用内置图库、草图矢量化或已配置的模型继续设计。云端服务密钥需在新电脑重新填写。
+
+[仅下载面板 ZXP](https://github.com/Zeevway/illustrator-gpt-assistant-releases/releases/download/v0.1.0-dev.20261211.1/IllustratorAssistant-0.1.0-dev.zxp) · [上一版草图功能](https://github.com/Zeevway/illustrator-gpt-assistant-releases/releases/tag/v0.1.0-dev.20261204.1) · [查看所有版本](https://github.com/Zeevway/illustrator-gpt-assistant-releases/releases)
