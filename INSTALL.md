@@ -1,10 +1,10 @@
 # Illustrator 设计助手 · 安装与更新
 
-适用于 Windows 10/11 x64 和 Adobe Illustrator 2026（30.x）。当前开发预览版为 [v0.1.0-dev.20261211.1](https://github.com/Zeevway/illustrator-gpt-assistant-releases/releases/tag/v0.1.0-dev.20261211.1)，扩展内部版本为 `0.1.0`。
+适用于 Windows 10/11 x64 和 Adobe Illustrator 2026（30.x）。当前开发预览版为 [v0.1.0-dev.20261212.1](https://github.com/Zeevway/illustrator-gpt-assistant-releases/releases/tag/v0.1.0-dev.20261212.1)，扩展内部版本为 `0.1.0`。
 
 ## 新电脑只需下载一个文件
 
-1. [下载 IllustratorAssistantSetup.exe](https://github.com/Zeevway/illustrator-gpt-assistant-releases/releases/download/v0.1.0-dev.20261211.1/IllustratorAssistantSetup.exe)，约 12 MB。请核对下方的 SHA-256。Windows 安装程序尚未做 Authenticode 签名，系统可能提示发布者未知。
+1. [下载 IllustratorAssistantSetup.exe](https://github.com/Zeevway/illustrator-gpt-assistant-releases/releases/download/v0.1.0-dev.20261212.1/IllustratorAssistantSetup.exe)，约 12 MB。请核对下方的 SHA-256。Windows 安装程序尚未做 Authenticode 签名，系统可能提示发布者未知。
 2. 保存工作并退出 Illustrator。若正在运行上一版独立服务，请先在原服务目录双击 `Stop-Unlimited-SVG.cmd`。使用平时打开 Illustrator 的 Windows 账户，双击 EXE，等待出现「安装完成」。
 3. 打开 Illustrator，进入「窗口 → 扩展功能 → Illustrator 设计助手」。在「连接 → Unlimited-SVG · 矢量化服务」选择本地模型，点「检查服务」。
 4. 打开「改稿 → 图片转矢量」，选一张 PNG 或 JPG，点击「开始矢量化」。检查原图、叠加和矢量预览，再保存 SVG 或导入画板。
@@ -13,13 +13,19 @@
 
 安装程序从 `files.pythonhosted.org` 获取推理组件，先尝试 `hf-mirror.com`，失败后尝试 `huggingface.co` 获取模型。下载后校验文件大小和 SHA-256。使用的是[百度 Unlimited-SVG](https://github.com/baidu/Unlimited-SVG) 的[社区量化版本](https://huggingface.co/languel/Unlimited-SVG-WebGPU/tree/9382b3199d1c5a0c33dd3696050b8397c43312f0)。
 
+## 长图转换与本地颜色描摹
+
+本地模型会显示当前设备和已生成的标记数。细节较多的图片需要更长时间。在默认一键部署下，服务持续报告正在处理时，面板会继续等待。显存不足时，模型会尝试从已生成的位置切换到 CPU 继续。
+
+在「改稿 → 图片转矢量」选好图片后，点「使用本地颜色描摹」可直接生成可编辑的色块路径。模型推理期间也可点「停止模型并用本地颜色描摹」。当前图片随即切换到描摹，批量中已完成的图片会保留。渐变和小字可能会被简化，建议检查叠加预览后再导入。
+
 ## 已安装、换机与修复
 
 - 默认本地模式会在打开面板时启动服务，无需 API 密钥，可离线转换。服务只监听本机 `127.0.0.1:18191`。本机其他应用也能访问该端口。关闭面板后服务可以继续运行，不注册开机自启。
 - 保留原有自定义服务时，请确认目标地址。选择云端矢量化服务会将所选图片发给该服务，可能产生费用。换电脑后请重新填写需要使用的云端密钥。
 - 下载中断后点「重试」或重新运行 EXE。若组件损坏，在「连接」里点「修复本地服务」。若安装器提示端口占用，请先正常退出使用该端口的程序。
 - 安装窗口可点「查看日志」。服务和日志位于 `%LOCALAPPDATA%\IllustratorDesignAssistant\UnlimitedSVG`，升级时旧面板备份位于 `%APPDATA%\Adobe\CEP\IllustratorAssistant-Backup`。
-- 只想单独升级面板时，可使用 CEP 安装工具安装[签名 ZXP](https://github.com/Zeevway/illustrator-gpt-assistant-releases/releases/download/v0.1.0-dev.20261211.1/IllustratorAssistant-0.1.0-dev.zxp)。ZXP 只含扩展，首次部署本地服务请选择 EXE。已用 EXE 安装无需重复安装 ZXP。
+- 只想单独升级面板时，可使用 CEP 安装工具安装[签名 ZXP](https://github.com/Zeevway/illustrator-gpt-assistant-releases/releases/download/v0.1.0-dev.20261212.1/IllustratorAssistant-0.1.0-dev.zxp)。ZXP 只含扩展，首次部署或更新本地模型运行时请选择 EXE。已用 EXE 安装无需重复安装 ZXP。
 
 ## 包装刀版与矢量图
 
@@ -39,12 +45,12 @@
 
 ## 文件校验
 
-在下载目录打开 PowerShell，运行以下命令，将结果与本页及 [SHA256SUMS.txt](https://github.com/Zeevway/illustrator-gpt-assistant-releases/releases/download/v0.1.0-dev.20261211.1/SHA256SUMS.txt) 对照。若不一致，请勿运行。
+在下载目录打开 PowerShell，运行以下命令，将结果与本页及 [SHA256SUMS.txt](https://github.com/Zeevway/illustrator-gpt-assistant-releases/releases/download/v0.1.0-dev.20261212.1/SHA256SUMS.txt) 对照。若不一致，请勿运行。
 
 ```powershell
 Get-FileHash .\IllustratorAssistantSetup.exe -Algorithm SHA256
 ```
 
-EXE 为 11,803,648 字节，SHA-256 为 `526b3332576f586f2a9be9d223337c31e48dc5947e441f2edfb24b437a545089`。
+EXE 为 11,887,616 字节，SHA-256 为 `7c3986ba84da44b30433bb8637d59f68946adfa2d8b82c7c723647a0ec92353e`。
 
-内置 ZXP 使用未加时间戳的开发自签名证书，预计于 2027 年 12 月 11 日到期。
+内置 ZXP 使用未加时间戳的开发自签名证书，预计于 2027 年 12 月 12 日到期。
