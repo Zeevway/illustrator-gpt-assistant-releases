@@ -1,12 +1,22 @@
 # Illustrator 设计助手安装说明
 
-[开发预览版 v0.1.0-dev.20261222.1](https://github.com/Zeevway/illustrator-gpt-assistant-releases/releases/tag/v0.1.0-dev.20261222.1) 适用于 Windows 10/11 x64 和 Illustrator 2026（30.x）。
+[开发预览版 v0.1.0-dev.20261222.2](https://github.com/Zeevway/illustrator-gpt-assistant-releases/releases/tag/v0.1.0-dev.20261222.2) 适用于 Windows 10/11 x64 和 Illustrator 2026（30.x）。
 
 ## 安装或更新
 
-1. 下载 [IllustratorAssistantSetup.exe](https://github.com/Zeevway/illustrator-gpt-assistant-releases/releases/download/v0.1.0-dev.20261222.1/IllustratorAssistantSetup.exe)，约 11.9 MB。请先核对下方校验值。Windows 安装程序未做 Authenticode 签名，系统可能提示发布者未知。
+1. 下载 [IllustratorAssistantSetup.exe](https://github.com/Zeevway/illustrator-gpt-assistant-releases/releases/download/v0.1.0-dev.20261222.2/IllustratorAssistantSetup.exe)，约 11.9 MB。请先核对下方校验值。Windows 安装程序未做 Authenticode 签名，系统可能提示发布者未知。
 2. 保存文档并退出 Illustrator。在日常使用 Illustrator 的 Windows 账户中双击 EXE，等待安装完成。更新时安装程序会备份旧面板。
 3. 重新打开 Illustrator，进入「窗口 → 扩展功能 → Illustrator 设计助手」。已安装 EXE 的用户无需再装 ZXP。
+
+## 检查联网样本
+
+如果出现「商品目录限流，已从品牌官网首页取色」，说明本次使用了官网首页图片。插件会暂缓请求该商品目录，稍后恢复尝试。
+
+如果官网也在限流，插件会从少量预先核验过的品牌商品图直链联网取色。这类图片可能为往期商品，面板会标明「品牌商品图直链」。若链接失效或图片无法取色，测试仍会报告失败。
+
+更新后，在「版式抽卡 → 样本源管理」点击「测试全部」。首次打开时可能仍显示上次测试的提示。每个内置源取到一张有效图片的颜色即通过，测试不消耗模型额度。Fairphone 图片帖子列表为空时，改用同一公开账号的主页横幅并显示来源。
+
+若代理将域名映射到 `198.18.x.x`，此版本兼容 7 个内置源及其指定的图片域名。自定义网址仍需解析到公网地址。若自定义源受限，请检查代理解析设置，或把有权使用的参考图放入本地样本文件夹。
 
 ## 使用本地样本
 
@@ -39,7 +49,7 @@ AI 抽卡默认只将本地样本的色值和明暗、疏密等数字用于模�
 - 保留原有自定义服务时，请确认目标地址。选择云端矢量化服务会将所选图片发给该服务，可能产生费用。换电脑后请重新填写需要使用的云端密钥。
 - 下载中断后点「重试」或重新运行 EXE。若组件损坏，在「连接」里点「修复本地服务」。若安装器提示端口占用，请先正常退出使用该端口的程序。
 - 安装窗口可点「查看日志」。服务和日志位于 `%LOCALAPPDATA%\IllustratorDesignAssistant\UnlimitedSVG`，升级时旧面板备份位于 `%APPDATA%\Adobe\CEP\IllustratorAssistant-Backup`。
-- 只想单独升级面板时，可使用 CEP 安装工具安装[签名 ZXP](https://github.com/Zeevway/illustrator-gpt-assistant-releases/releases/download/v0.1.0-dev.20261222.1/IllustratorAssistant-0.1.0-dev.zxp)。ZXP 只含扩展，首次部署或更新本地模型运行时请选择 EXE。已用 EXE 安装无需重复安装 ZXP。
+- 只想单独升级面板时，可使用 CEP 安装工具安装[签名 ZXP](https://github.com/Zeevway/illustrator-gpt-assistant-releases/releases/download/v0.1.0-dev.20261222.2/IllustratorAssistant-0.1.0-dev.zxp)。ZXP 只含扩展，首次部署或更新本地模型运行时请选择 EXE。已用 EXE 安装无需重复安装 ZXP。
 
 ## 包装刀版与矢量图
 
@@ -59,11 +69,11 @@ AI 抽卡默认只将本地样本的色值和明暗、疏密等数字用于模�
 
 ## 文件校验
 
-在下载目录打开 PowerShell，运行 `Get-FileHash .\IllustratorAssistantSetup.exe -Algorithm SHA256`。请与下表或 [SHA256SUMS.txt](https://github.com/Zeevway/illustrator-gpt-assistant-releases/releases/download/v0.1.0-dev.20261222.1/SHA256SUMS.txt) 核对。如不一致，请勿运行。
+在下载目录打开 PowerShell，运行 `Get-FileHash .\IllustratorAssistantSetup.exe -Algorithm SHA256`。请与下表或 [SHA256SUMS.txt](https://github.com/Zeevway/illustrator-gpt-assistant-releases/releases/download/v0.1.0-dev.20261222.2/SHA256SUMS.txt) 核对。如不一致，请勿运行。
 
 | 文件 | 字节数 | SHA-256 |
 | --- | ---: | --- |
-| IllustratorAssistantSetup.exe | 11,913,216 | `75d6e85dd046e6ab6f6b68188ca12dc5b9004fd4ca43081a9f45cad19ed3e6e5` |
-| IllustratorAssistant-0.1.0-dev.zxp | 649,329 | `6f4c93df6abbdd7350ee22a3a2c5ecf9dbface27490be4f20250d99ef2ebf4a4` |
+| IllustratorAssistantSetup.exe | 11,916,288 | `8a93d6bd65c6f7d93428d5f1c9269822e08833e9ad39330553eeeb768ec9c97f` |
+| IllustratorAssistant-0.1.0-dev.zxp | 652,250 | `25e2e9638edde57f3fe2e2cfbf63b4a843dd005a5ab6c7a6ee88a40d514555e5` |
 
-[签名扩展 ZXP](https://github.com/Zeevway/illustrator-gpt-assistant-releases/releases/download/v0.1.0-dev.20261222.1/IllustratorAssistant-0.1.0-dev.zxp) 仅含面板，使用开发者自签名证书。
+[签名扩展 ZXP](https://github.com/Zeevway/illustrator-gpt-assistant-releases/releases/download/v0.1.0-dev.20261222.2/IllustratorAssistant-0.1.0-dev.zxp) 仅含面板，使用开发者自签名证书。
