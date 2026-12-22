@@ -1,12 +1,26 @@
 # Illustrator 设计助手安装说明
 
-[开发预览版 v0.1.0-dev.20261222.2](https://github.com/Zeevway/illustrator-gpt-assistant-releases/releases/tag/v0.1.0-dev.20261222.2) 适用于 Windows 10/11 x64 和 Illustrator 2026（30.x）。
+[开发预览版 v0.1.0-dev.20261222.3](https://github.com/Zeevway/illustrator-gpt-assistant-releases/releases/tag/v0.1.0-dev.20261222.3) 适用于 Windows 10/11 x64 和 Illustrator 2026（30.x）。
 
 ## 安装或更新
 
-1. 下载 [IllustratorAssistantSetup.exe](https://github.com/Zeevway/illustrator-gpt-assistant-releases/releases/download/v0.1.0-dev.20261222.2/IllustratorAssistantSetup.exe)，约 11.9 MB。请先核对下方校验值。Windows 安装程序未做 Authenticode 签名，系统可能提示发布者未知。
+1. 下载 [IllustratorAssistantSetup.exe](https://github.com/Zeevway/illustrator-gpt-assistant-releases/releases/download/v0.1.0-dev.20261222.3/IllustratorAssistantSetup.exe)，约 12.0 MB。请先核对下方校验值。Windows 安装程序未做 Authenticode 签名，系统可能提示发布者未知。
 2. 保存文档并退出 Illustrator。在日常使用 Illustrator 的 Windows 账户中双击 EXE，等待安装完成。更新时安装程序会备份旧面板。
 3. 重新打开 Illustrator，进入「窗口 → 扩展功能 → Illustrator 设计助手」。已安装 EXE 的用户无需再装 ZXP。
+
+## 常规改稿与副本工具
+
+1. 在 Illustrator 选中对象，打开「改稿 → 常规改稿」。没有选区时默认读取当前画板。点「检查范围」筛选、勾选或拖框。Logo 和条码保护依赖命名，请核对未命名图形。
+2. 选择「仅本地执行」，尝试「向右移动 3 mm」或「网格排列 3 列，间距 4 mm」。也可在「连接」配置矢量与改稿模型，切换到 AI 模式，按需勾选「AI 视觉理解」后点击「分析设计」。
+3. 核对修改清单及预览。取消部分修改后点「按勾选更新预览」。可继续修改或从最近 8 个版本回看，每轮最多累计 30 项操作。点「保存」另存副本，或点「导入」应用到原稿。「恢复上次应用」只用于当前会话最近一次可恢复的改稿。
+4. 展开「图层整理、画板适配与图片裁切」生成独立文档。可输入「120 × 160，90 × 120」等毫米尺寸，或单选一张未旋转的图片设置四边裁切百分比。替换图片时从本机选择 PNG 或 JPEG。
+5. 「审美偏好与批量改稿」提供示例 CSV。模板文字可使用双花括号包裹 sku、name 或 spec 字段，色块用相同格式的 color 名称。勾选完整模板后批量导出 ZIP，单次最多 100 行，暂不支持按行替换图片。
+
+「仅本地执行」可离线改稿。自动模式遇到未识别的要求可能调用模型。AI 分析会发送修改要求和范围内的对象信息与文字，勾选「AI 视觉理解」后还会发送预览图。图片编辑和重绘会另行发送所选图片，语义搜索会发送搜索词。模型服务可能计费。
+
+## 包装改稿
+
+每个画板放一套可识别的四面折叠盒矢量刀版。进入「改稿 → 包装改稿」，输入「81mm改69mm、39mm改35mm、70mm改63mm」并预览。默认只生成独立刀版。可选「迁移原稿图文」，检查未迁移对象和旧标注。刀线、折线和非打印尺寸标注会随尺寸更新，原有折位让位量会保留。安全距离、出血、纸厚和工厂公差初始值仅供演示，纸厚只用于预警。请按生产要求核对图文、条码和专色，打样后再生产。
 
 ## 检查联网样本
 
@@ -49,15 +63,11 @@ AI 抽卡默认只将本地样本的色值和明暗、疏密等数字用于模�
 - 保留原有自定义服务时，请确认目标地址。选择云端矢量化服务会将所选图片发给该服务，可能产生费用。换电脑后请重新填写需要使用的云端密钥。
 - 下载中断后点「重试」或重新运行 EXE。若组件损坏，在「连接」里点「修复本地服务」。若安装器提示端口占用，请先正常退出使用该端口的程序。
 - 安装窗口可点「查看日志」。服务和日志位于 `%LOCALAPPDATA%\IllustratorDesignAssistant\UnlimitedSVG`，升级时旧面板备份位于 `%APPDATA%\Adobe\CEP\IllustratorAssistant-Backup`。
-- 只想单独升级面板时，可使用 CEP 安装工具安装[签名 ZXP](https://github.com/Zeevway/illustrator-gpt-assistant-releases/releases/download/v0.1.0-dev.20261222.2/IllustratorAssistant-0.1.0-dev.zxp)。ZXP 只含扩展，首次部署或更新本地模型运行时请选择 EXE。已用 EXE 安装无需重复安装 ZXP。
-
-## 包装刀版与矢量图
-
-需要调整四面折叠纸盒的实际尺寸时，请使用「改稿 → 常规改稿」。例如输入 `81mm改69mm、39mm改35mm、70mm改63mm`，核对识别到的折线、刀线、标注和成品尺寸。先在副本上检查，生产前按印厂要求复核。图片矢量化适合图案和图标，可能改变文字和细节。
+- 只想单独升级面板时，可使用 CEP 安装工具安装[签名 ZXP](https://github.com/Zeevway/illustrator-gpt-assistant-releases/releases/download/v0.1.0-dev.20261222.3/IllustratorAssistant-0.1.0-dev.zxp)。ZXP 只含扩展，首次部署或更新本地模型运行时请选择 EXE。已用 EXE 安装无需重复安装 ZXP。
 
 ## 将草图放入画板
 
-1. 打开目标 Illustrator 文档，在「草图转图标」的白色画布上画几笔。抬笔后点选一个候选图标，它会在草图原处等比替换。也可以切换到 Google Material Symbols，按英文图标名或常用中文关键词搜索。
+1. 打开目标 Illustrator 文档，在「草图转图标」的白色画布上画几笔。抬笔后点选一个候选图标，它会在草图原处等比替换。也可以切换到 Google Material Symbols，按英文图标名或常用中文关键词搜索。需要按中文含义查找时，配置「矢量与改稿模型」，输入描述后按回车或点击「语义搜索」。搜索词会发送给模型。
 2. 要保留多个独立的手绘对象，画完一个后点「新图形」。切换到「选择」，可以拖动已有对象、拖动角上的控制点等比缩放，或删除选中的对象。点「撤销」可返回上一步。
 3. 构图完成后点「插入 Illustrator」，整幅图将作为可编辑矢量组置入当前画板。
 
@@ -65,15 +75,15 @@ AI 抽卡默认只将本地样本的色值和明暗、疏密等数字用于模�
 
 「联网识别」默认开启。当前图形的笔画坐标、相对时间和草图区域尺寸会发给 Google 进行识别。关闭后仍可使用本地笔画匹配和关键词搜索。Google 图标缩略图和选中的 SVG 按需联网下载。
 
-使用图库时无需模型密钥。要按自己的草图生成图标，在「连接」中填写模型服务地址、API 密钥和支持图片输入、SVG 输出的「矢量与改稿模型」，然后点「保存配置」。返回草图页并点「按草图生成矢量图标」，目标笔迹会以 PNG 发送至配置的服务。生成后先看预览，点「应用到画布」才会替换目标图形。服务费用按所用提供商的规则计算。
+本地关键词匹配无需模型密钥。要按自己的草图生成图标，在「连接」中填写模型服务地址、API 密钥和支持图片输入、SVG 输出的「矢量与改稿模型」，然后点「保存配置」。返回草图页并点「按草图生成矢量图标」，目标笔迹会以 PNG 发送至配置的服务。生成后先看预览，点「应用到画布」才会替换目标图形。服务费用按所用提供商的规则计算。
 
 ## 文件校验
 
-在下载目录打开 PowerShell，运行 `Get-FileHash .\IllustratorAssistantSetup.exe -Algorithm SHA256`。请与下表或 [SHA256SUMS.txt](https://github.com/Zeevway/illustrator-gpt-assistant-releases/releases/download/v0.1.0-dev.20261222.2/SHA256SUMS.txt) 核对。如不一致，请勿运行。
+在下载目录打开 PowerShell，运行 `Get-FileHash .\IllustratorAssistantSetup.exe -Algorithm SHA256`。请与下表或 [SHA256SUMS.txt](https://github.com/Zeevway/illustrator-gpt-assistant-releases/releases/download/v0.1.0-dev.20261222.3/SHA256SUMS.txt) 核对。如不一致，请勿运行。
 
 | 文件 | 字节数 | SHA-256 |
 | --- | ---: | --- |
-| IllustratorAssistantSetup.exe | 11,916,288 | `8a93d6bd65c6f7d93428d5f1c9269822e08833e9ad39330553eeeb768ec9c97f` |
-| IllustratorAssistant-0.1.0-dev.zxp | 652,250 | `25e2e9638edde57f3fe2e2cfbf63b4a843dd005a5ab6c7a6ee88a40d514555e5` |
+| IllustratorAssistantSetup.exe | 11,984,384 | `4d56cfe8d4a9a7d3e59f7a320c4cf5e2f5554775163071d85417b22ea51b66cc` |
+| IllustratorAssistant-0.1.0-dev.zxp | 720,741 | `0033b56bb7c5ab42bcb5f83ca2364ecca024d5466461648e8d676fc7c269a469` |
 
-[签名扩展 ZXP](https://github.com/Zeevway/illustrator-gpt-assistant-releases/releases/download/v0.1.0-dev.20261222.2/IllustratorAssistant-0.1.0-dev.zxp) 仅含面板，使用开发者自签名证书。
+[签名扩展 ZXP](https://github.com/Zeevway/illustrator-gpt-assistant-releases/releases/download/v0.1.0-dev.20261222.3/IllustratorAssistant-0.1.0-dev.zxp) 仅含面板，使用开发者自签名证书。
