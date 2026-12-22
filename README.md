@@ -1,17 +1,19 @@
-# Illustrator 助手 · 安装包与更新
+# Illustrator 设计助手 · 安装包与更新
 
-适用于 Windows 10/11 x64 和 Adobe Illustrator 2026（30.x）。
+适用于 Windows 10/11 x64 和 Illustrator 2026（30.x）。
 
-## 当前开发预览版 v0.1.0-dev.20261212.1
+**[下载一键安装包（约 11.9 MB）](https://github.com/Zeevway/illustrator-gpt-assistant-releases/releases/download/v0.1.0-dev.20261222.1/IllustratorAssistantSetup.exe)** · [安装和换机说明](INSTALL.md) · [校验值](https://github.com/Zeevway/illustrator-gpt-assistant-releases/releases/download/v0.1.0-dev.20261222.1/SHA256SUMS.txt)
 
-**[下载一键安装包（EXE，约 12 MB）](https://github.com/Zeevway/illustrator-gpt-assistant-releases/releases/download/v0.1.0-dev.20261212.1/IllustratorAssistantSetup.exe)**　[安装和修复说明](INSTALL.md) · [版本说明](https://github.com/Zeevway/illustrator-gpt-assistant-releases/releases/tag/v0.1.0-dev.20261212.1) · [SHA-256 校验值](https://github.com/Zeevway/illustrator-gpt-assistant-releases/releases/download/v0.1.0-dev.20261212.1/SHA256SUMS.txt)
+保存文档并退出 Illustrator，双击 EXE。安装完成后，打开「窗口 → 扩展功能 → Illustrator 设计助手」。Windows 安装程序未做 Authenticode 签名，内置扩展使用开发者自签名。
 
-保存文档并退出 Illustrator，双击安装包。安装完成后，从「窗口 → 扩展功能 → Illustrator 设计助手」打开面板。换电脑只需复制这个 EXE。
+## [开发预览版 v0.1.0-dev.20261222.1](https://github.com/Zeevway/illustrator-gpt-assistant-releases/releases/tag/v0.1.0-dev.20261222.1)
 
-首次安装联网下载约 2.81 GB（CPU）或 4.10 GB（CUDA），建议预留 12 GB 磁盘空间。Windows 安装程序未做 Authenticode 签名，内置 CEP 扩展为开发自签名。运行前请核对文件校验值。
+- **用自己的图片取样**。进入「版式抽卡 → 样本源管理」，添加本地文件夹并指定适用素材类型。勾选「包含子文件夹」即可一起读取。图片留在原处，每次取样重新扫描。
+- **设置取样比例**。默认仅联网。可改为仅本地，或在「混合样本」中调节本地抽取概率。支持逐项测试和测试全部。
+- **新增邮件营销海报**。共 9 种素材类型。邮件主视觉默认 4:3，产品信息和行动文案可单独编辑。
 
-- **图片转矢量**。长图推理按需追加显存缓存，面板显示当前设备和生成进度。需要快速得到可编辑的色块路径时，点「使用本地颜色描摹」。模型运行中也可点「停止模型并用本地颜色描摹」处理当前图片。
-- **包装刀版改尺寸**。在「常规改稿」输入新旧尺寸，预览刀线、折线和标注，再复核实测尺寸。
-- **草图转图标和版式抽卡**。可用内置图库、草图矢量化或已配置的模型继续设计。云端服务密钥需在新电脑重新填写。
+AI 抽卡默认只从本地样本提取色值、明暗和疏密等数字，不发送样本文件名、路径或图片。可以单次授权发送一张缩略图。若希望全程离线抽卡，选择「始终本地生成」和「仅本地样本」。
 
-[仅下载面板 ZXP](https://github.com/Zeevway/illustrator-gpt-assistant-releases/releases/download/v0.1.0-dev.20261212.1/IllustratorAssistant-0.1.0-dev.zxp) · [上一版一键安装](https://github.com/Zeevway/illustrator-gpt-assistant-releases/releases/tag/v0.1.0-dev.20261211.1) · [查看所有版本](https://github.com/Zeevway/illustrator-gpt-assistant-releases/releases)
+图片转矢量默认使用 Hugging Face 云端服务，离线模型可按需安装。
+
+[仅下载签名扩展 ZXP](https://github.com/Zeevway/illustrator-gpt-assistant-releases/releases/download/v0.1.0-dev.20261222.1/IllustratorAssistant-0.1.0-dev.zxp) · [查看所有版本](https://github.com/Zeevway/illustrator-gpt-assistant-releases/releases)
